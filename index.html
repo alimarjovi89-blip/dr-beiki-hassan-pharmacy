@@ -121,6 +121,13 @@ footer p,footer a{color:#b7cbc1;font-size:11px;line-height:2.2}
  .panel{padding:16px}.row{flex-wrap:wrap}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}
 }
 @media(max-width:370px){.grid{grid-template-columns:1fr}.product-image{height:190px}.header-actions .icon-btn{padding:0 10px;font-size:11px}}
+
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 24px}
+.admin-stat{background:#f0f6f2;border:1px solid #e1ece4;border-radius:15px;padding:14px;text-align:center}
+.admin-stat b{display:block;font-size:20px;color:#176b59}.admin-stat span{font-size:11px;color:#71817e}
+.admin-item{flex-wrap:wrap}.admin-item img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#edf4f0}
+.admin-item .admin-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-item .admin-actions button{padding:8px 10px;font-size:11px}
+@media(max-width:650px){.admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-stat{padding:10px 4px}.admin-stat b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -136,7 +143,7 @@ footer p,footer a{color:#b7cbc1;font-size:11px;line-height:2.2}
   </nav>
   <div class="header-actions">
    <button class="icon-btn" onclick="showCart()">سبد خرید <span id="cartCount">۰</span></button>
-   <button class="primary-btn" onclick="showAdmin()">مدیریت</button>
+
   </div>
  </div>
 </header>
@@ -198,15 +205,26 @@ footer p,footer a{color:#b7cbc1;font-size:11px;line-height:2.2}
  </div>
  <div id="adminStatus" class="muted"></div>
  <div id="adminContent" class="hidden">
-  <h3>افزودن محصول</h3>
+  <div class="admin-stats" id="adminStats"></div>
+  <h3>افزودن محصول جدید</h3>
   <input id="pName" placeholder="نام محصول">
   <textarea id="pDescription" placeholder="توضیحات محصول" rows="3" style="margin-top:10px"></textarea>
   <div class="row"><input id="pPrice" type="number" min="0" placeholder="قیمت به ریال"><input id="pStock" type="number" min="0" placeholder="موجودی"></div>
-  <input id="pImage" placeholder="آدرس تصویر (اختیاری)">
+  <label class="muted" for="pImageFile">تصویر محصول را از گوشی انتخاب کنید</label>
+  <input id="pImageFile" type="file" accept="image/png,image/jpeg,image/webp" style="margin-top:7px">
+  <input id="pImage" placeholder="یا آدرس تصویر (اختیاری)" style="margin-top:8px">
   <select id="pCategory" style="margin-top:10px"><option value="">انتخاب دسته‌بندی</option></select>
   <button class="primary-btn" style="margin-top:12px" onclick="addProduct()">ثبت محصول</button>
-  <div class="admin-title" style="margin-top:28px"><h3>محصولات ثبت‌شده</h3><button class="secondary-btn" onclick="logoutAdmin()">خروج مدیر</button></div>
+  <div class="admin-title" style="margin-top:28px"><h3>مدیریت محصولات</h3><button class="secondary-btn" onclick="logoutAdmin()">خروج مدیر</button></div>
   <div id="adminProducts" class="admin-products"></div>
+  <hr style="border:0;border-top:1px solid #e8ece7;margin:28px 0">
+  <h3>اطلاعات تماس فروشگاه</h3>
+  <input id="shopPhone" placeholder="شماره تماس">
+  <input id="shopEmail" placeholder="ایمیل فروشگاه" style="margin-top:8px">
+  <input id="shopAddress" placeholder="آدرس فروشگاه" style="margin-top:8px">
+  <input id="shopInstagram" placeholder="لینک شبکه اجتماعی (اختیاری)" style="margin-top:8px">
+  <button class="primary-btn" style="margin-top:12px" onclick="saveShopSettings()">ذخیره اطلاعات تماس</button>
+  <p id="settingsStatus" class="muted"></p>
  </div>
 </section>
 </main>
@@ -217,7 +235,7 @@ footer p,footer a{color:#b7cbc1;font-size:11px;line-height:2.2}
   <div><h3>دسترسی سریع</h3><p><a href="#">صفحه اصلی</a><br><a href="#categories">دسته‌بندی‌ها</a><br><a href="#products">محصولات</a></p></div>
   <div><h3>ارتباط با ما</h3><p id="contactInfo">اطلاعات تماس فروشگاه از طریق مدیریت سایت قابل تکمیل است.</p></div>
  </div>
- <div class="footer-bottom">© Phamino — تمامی حقوق محفوظ است.</div>
+ <div class="footer-bottom" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>© Phamino — تمامی حقوق محفوظ است.</span><button class="secondary-btn" onclick="showAdmin()">ورود مدیریت</button></div>
 </footer>
 
 <script>
@@ -225,7 +243,9 @@ const SUPABASE_URL = "https://nbkomeskndbwcspmzgmv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_h0Tv6D9AH9L4zmh2TB_EWA_wf_KCTT7";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let products=[],categories=[],cart=[],selectedCategory='all',isAdmin=false;
+let products=[],categories=[],cart=[],selectedCategory='all',isAdmin=false,shopSettings={};
+const ADMIN_ID='dd73bbbf-4f3e-4e56-af46-a65c5fbb77f3';
+const STORAGE_BUCKET='phamino-products';
 const allowedCategoryNames=['آرایشی و بهداشتی','مراقبت پوست و مو','بهداشت دهان و دندان','مراقبت کودک و مادر','محصولات مراقبت شخصی'];
 const money=n=>Number(n||0).toLocaleString('fa-IR')+' ریال';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -310,40 +330,92 @@ async function loginAdmin(){
  status.textContent='در حال بررسی اطلاعات...';
  const {data,error}=await db.auth.signInWithPassword({email,password});
  if(error){status.textContent='ورود ناموفق بود. اطلاعات را بررسی کنید.';return}
- const check=await db.from('admin_users').select('*').eq('user_id',data.user.id).maybeSingle();
- if(check.error||!check.data){await db.auth.signOut();status.textContent='این حساب دسترسی مدیریت ندارد.';return}
+ const check=await db.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();
+ if(check.error){status.textContent='خطا در بررسی مدیر: '+check.error.message;return}
+ if(!check.data){await db.auth.signOut();status.textContent='این حساب در فهرست مدیران ثبت نشده است.';return}
  isAdmin=true;document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminContent').classList.remove('hidden');
- status.textContent='با موفقیت وارد پنل مدیریت شدید.';renderAdminProducts();
+ status.textContent='با موفقیت وارد پنل مدیریت شدید.';await loadData();await loadShopSettings();renderAdminProducts();
 }
 async function logoutAdmin(){
  await db.auth.signOut();isAdmin=false;
  document.getElementById('adminContent').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');
  document.getElementById('adminStatus').textContent='از حساب مدیریت خارج شدید.';
 }
+async function uploadProductImage(){
+ const file=document.getElementById('pImageFile').files[0];
+ if(!file)return document.getElementById('pImage').value.trim();
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){throw new Error('فقط تصویر JPG، PNG یا WEBP مجاز است.')}
+ if(file.size>5*1024*1024)throw new Error('حجم تصویر باید کمتر از ۵ مگابایت باشد.');
+ const ext=file.name.split('.').pop().toLowerCase(),path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+ const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:'3600',upsert:false});
+ if(error)throw error;
+ const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+ return data.publicUrl;
+}
 async function addProduct(){
  if(!isAdmin){alert('ابتدا وارد حساب مدیریت شوید.');return}
  const name=document.getElementById('pName').value.trim(),description=document.getElementById('pDescription').value.trim();
- const price=Number(document.getElementById('pPrice').value),stock=Number(document.getElementById('pStock').value);
- const image_url=document.getElementById('pImage').value.trim(),category_id=document.getElementById('pCategory').value||null;
+ const price=Number(document.getElementById('pPrice').value),stock=Number(document.getElementById('pStock').value),category_id=document.getElementById('pCategory').value||null;
  if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){alert('نام، قیمت و موجودی را درست وارد کنید.');return}
- if(category_id&&!categories.some(c=>String(c.id)===String(category_id))){alert('دسته‌بندی انتخاب‌شده مجاز نیست.');return}
- const {error}=await db.from('products').insert([{name,description,price,stock,image_url,category_id,is_active:true}]);
- if(error){alert('ثبت محصول ناموفق بود: '+error.message);return}
- ['pName','pDescription','pPrice','pStock','pImage'].forEach(id=>document.getElementById(id).value='');
- await loadData();renderAdminProducts();alert('محصول ثبت شد.');
+ if(category_id&&!categories.some(c=>String(c.id)===String(category_id))){alert('دسته‌بندی انتخاب‌شده معتبر نیست.');return}
+ try{
+  const image_url=await uploadProductImage();
+  const {error}=await db.from('products').insert([{name,description,price,stock,image_url,category_id,is_active:true}]);
+  if(error)throw error;
+  ['pName','pDescription','pPrice','pStock','pImage'].forEach(id=>document.getElementById(id).value='');document.getElementById('pImageFile').value='';
+  await loadData();renderAdminProducts();alert('محصول با موفقیت ثبت شد.');
+ }catch(e){alert('ثبت محصول انجام نشد: '+e.message)}
 }
+async function editProduct(id){
+ if(!isAdmin)return;const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;
+ const name=prompt('نام محصول:',p.name);if(name===null)return;
+ const priceText=prompt('قیمت به ریال:',p.price);if(priceText===null)return;
+ const stockText=prompt('موجودی:',p.stock);if(stockText===null)return;
+ const description=prompt('توضیحات:',p.description||'');if(description===null)return;
+ const price=Number(priceText),stock=Number(stockText);
+ if(!name.trim()||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){alert('اطلاعات واردشده معتبر نیست.');return}
+ const {error}=await db.from('products').update({name:name.trim(),price,stock,description}).eq('id',id);
+ if(error){alert('ویرایش ناموفق: '+error.message);return}await loadData();renderAdminProducts();
+}
+
 function renderAdminProducts(){
  if(!isAdmin)return;
- const all=products;
- document.getElementById('adminProducts').innerHTML=all.length?all.map(p=>`<div class="admin-item"><span>${safe(p.name)} — ${money(p.price)}</span><button class="secondary-btn" onclick="deactivateProduct(${Number(p.id)})">غیرفعال‌کردن</button></div>`).join(''):'<p class="muted">محصول فعالی ثبت نشده است.</p>';
+ const active=products.filter(p=>p.is_active!==false);
+ document.getElementById('adminStats').innerHTML=`<div class="admin-stat"><b>${active.length.toLocaleString('fa-IR')}</b><span>محصول فعال</span></div><div class="admin-stat"><b>${active.reduce((n,p)=>n+Number(p.stock||0),0).toLocaleString('fa-IR')}</b><span>مجموع موجودی</span></div><div class="admin-stat"><b>${active.filter(p=>Number(p.stock)<=0).length.toLocaleString('fa-IR')}</b><span>ناموجود</span></div>`;
+ document.getElementById('adminProducts').innerHTML=active.length?active.map(p=>`<div class="admin-item"><img src="${safe(p.image_url||'')}" onerror="this.style.visibility='hidden'" alt=""><span style="flex:1;min-width:130px"><b>${safe(p.name)}</b><br><small>${money(p.price)} · موجودی: ${Number(p.stock).toLocaleString('fa-IR')}</small></span><div class="admin-actions"><button class="secondary-btn" onclick="editProduct(${Number(p.id)})">ویرایش</button><button class="secondary-btn" onclick="deactivateProduct(${Number(p.id)})">غیرفعال</button></div></div>`).join(''):'<p class="muted">محصول فعالی ثبت نشده است.</p>';
 }
+async function loadShopSettings(){
+ if(!isAdmin)return;
+ const {data,error}=await db.from('shop_settings').select('key,value');
+ if(error){document.getElementById('settingsStatus').textContent='تنظیمات تماس هنوز آماده نیست: '+error.message;return}
+ shopSettings=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));
+ document.getElementById('shopPhone').value=shopSettings.phone||'';document.getElementById('shopEmail').value=shopSettings.email||'';document.getElementById('shopAddress').value=shopSettings.address||'';document.getElementById('shopInstagram').value=shopSettings.instagram||'';
+ renderContact();
+}
+async function saveShopSettings(){
+ if(!isAdmin)return;
+ const vals={phone:document.getElementById('shopPhone').value.trim(),email:document.getElementById('shopEmail').value.trim(),address:document.getElementById('shopAddress').value.trim(),instagram:document.getElementById('shopInstagram').value.trim()};
+ const rows=Object.entries(vals).map(([key,value])=>({key,value}));
+ const {error}=await db.from('shop_settings').upsert(rows,{onConflict:'key'});
+ document.getElementById('settingsStatus').textContent=error?'ذخیره نشد: '+error.message:'اطلاعات تماس ذخیره شد.';
+ if(!error){shopSettings=vals;renderContact()}
+}
+function renderContact(){
+ const parts=[];if(shopSettings.phone)parts.push('تلفن: '+safe(shopSettings.phone));if(shopSettings.email)parts.push('ایمیل: '+safe(shopSettings.email));if(shopSettings.address)parts.push('آدرس: '+safe(shopSettings.address));if(shopSettings.instagram)parts.push(`<a href="${safe(shopSettings.instagram)}" target="_blank" rel="noopener">شبکه اجتماعی</a>`);
+ document.getElementById('contactInfo').innerHTML=parts.length?parts.join('<br>'):'اطلاعات تماس از پنل مدیریت تکمیل می‌شود.';
+}
+
 async function deactivateProduct(id){
  if(!isAdmin||!confirm('این محصول از فروشگاه پنهان شود؟'))return;
  const {error}=await db.from('products').update({is_active:false}).eq('id',id);
  if(error){alert('عملیات ناموفق بود: '+error.message);return}
  await loadData();renderAdminProducts();
 }
-loadData();
+async function loadPublicContact(){
+ const {data}=await db.from('shop_settings').select('key,value');
+ if(data){shopSettings=Object.fromEntries(data.map(x=>[x.key,x.value]));renderContact()}
+}
+loadPublicContact();loadData();
 </script>
 </body>
 </html>
