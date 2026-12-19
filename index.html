@@ -8,42 +8,42 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fb;color:#202b3c;font-family:Tahoma,Arial,sans-serif}
-header{background:#123c35;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:27px;font-weight:bold}
+body{margin:0;background:#f4f7f6;color:#24332f;font-family:Tahoma,Arial,sans-serif}
+header{background:#123c35;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:28px;font-weight:bold}
 header small{color:#c5e6dc}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:11px 16px;background:#16866d;color:white;cursor:pointer;font-weight:bold}
-button.secondary{background:#e8f2ef;color:#145b4d}
-main{max-width:1100px;margin:auto;padding:24px 16px}
+nav{display:flex;gap:10px}
+button{border:0;border-radius:10px;padding:12px 17px;background:#16866d;color:white;cursor:pointer;font-weight:bold;font-family:inherit}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#e7f1ed;color:#145b4d}
+main{max-width:1100px;margin:auto;padding:22px 15px}
 .hero{background:linear-gradient(120deg,#145548,#238e75);color:white;border-radius:20px;padding:30px;margin-bottom:22px}
-.hero h1{font-size:27px;margin-top:0}
+.hero h1{font-size:27px}
 .hero p{line-height:2}
-.search{display:flex;gap:10px;margin:20px 0}
+.search{margin:20px 0}
 input,select,textarea{padding:13px;border:1px solid #d8e0e8;border-radius:10px;font:inherit;width:100%;background:white}
-.search input{flex:1}
-h2{font-size:20px}
-.categories{display:flex;gap:9px;overflow:auto;padding:8px 0 16px}
+.categories{display:flex;gap:9px;overflow:auto;padding:10px 0 18px}
 .categories button{white-space:nowrap}
-.categories button.active{background:#123c35;color:white}
+.categories button.active{background:#123c35}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:white;border-radius:16px;padding:15px;box-shadow:0 3px 14px #152b3b0d}
+.card,.panel{background:white;border-radius:16px;padding:16px;box-shadow:0 3px 14px #152b3b0d}
 .product-image{height:145px;background:#edf4f1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:45px;color:#36816e;overflow:hidden}
 .product-image img{width:100%;height:100%;object-fit:cover}
-.card h3{font-size:16px;min-height:40px}
+.card h3{font-size:16px;min-height:38px}
 .price{color:#14745e;font-weight:bold}
-.muted{color:#758394;font-size:12px;line-height:1.8}
+.muted{color:#758394;font-size:12px;line-height:1.9}
 .card button{width:100%;margin-top:10px}
-.panel{background:white;border-radius:16px;padding:20px;margin-top:22px}
+.panel{margin-top:22px}
 .hidden{display:none!important}
-footer{text-align:center;color:#7c8998;padding:30px;font-size:12px}
-.row{display:flex;gap:10px;align-items:center;margin:10px 0}
+#notice{padding:14px;border-radius:10px;margin:12px 0;background:#edf5f1;color:#145b4d;line-height:2;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:center;margin:12px 0}
 .row>*{flex:1}
-#notice{padding:12px;border-radius:10px;margin:12px 0;background:#edf5f1;color:#145b4d}
+footer{text-align:center;color:#7c8998;padding:30px;font-size:12px}
 @media(max-width:550px){header{align-items:flex-start}.hero h1{font-size:22px}.row{flex-direction:column}}
 </style>
 </head>
 <body>
+
 <header>
  <div>
   <div class="logo">Phamino</div>
@@ -58,7 +58,7 @@ footer{text-align:center;color:#7c8998;padding:30px;font-size:12px}
 <main>
 <section class="hero">
  <h1>به فامینو خوش آمدید</h1>
- <p>تجربه‌ای ساده و دلنشین برای مشاهده و انتخاب محصولات مراقبت شخصی و بهداشتی.</p>
+ <p>تجربه‌ای ساده و دلنشین برای مشاهده محصولات بهداشتی و مراقبت شخصی.</p>
  <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
 </section>
 
@@ -85,7 +85,7 @@ footer{text-align:center;color:#7c8998;padding:30px;font-size:12px}
 
 <section class="panel hidden" id="adminPanel">
  <h2>ورود مدیریت</h2>
- <p class="muted">برای ورود از حساب مدیریتی ثبت‌شده در سامانه استفاده کنید.</p>
+ <p class="muted">با حساب مدیریتی ثبت‌شده وارد شوید.</p>
  <input id="email" type="email" placeholder="ایمیل مدیر">
  <br><br>
  <input id="password" type="password" placeholder="رمز عبور">
@@ -93,8 +93,9 @@ footer{text-align:center;color:#7c8998;padding:30px;font-size:12px}
  <button onclick="loginAdmin()">ورود</button>
  <button class="secondary" onclick="logoutAdmin()">خروج</button>
  <div id="adminStatus" class="muted"></div>
+
  <div id="adminContent" class="hidden">
-  <h3>افزودن محصول غیرپزشکی</h3>
+  <h3>افزودن محصول</h3>
   <input id="pName" placeholder="نام محصول">
   <br><br>
   <textarea id="pDescription" placeholder="توضیحات محصول"></textarea>
@@ -120,73 +121,127 @@ footer{text-align:center;color:#7c8998;padding:30px;font-size:12px}
 const SUPABASE_URL = "https://nbkomeskndbwcspmzgmv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_h0Tv6D9AH9L4zmh2TB_EWA_wf_KCTT7";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let db = null;
+let products = [];
+let categories = [];
+let cart = [];
+let selectedCategory = 'all';
+let isAdmin = false;
 
-let products=[];
-let categories=[];
-let cart=[];
-let selectedCategory='all';
-let isAdmin=false;
+const allowedCategories = [
+ 'آرایشی و بهداشتی',
+ 'مراقبت پوست و مو',
+ 'مراقبت کودک و مادر',
+ 'بهداشت دهان و دندان',
+ 'محصولات مراقبت شخصی'
+];
 
-const money = n => Number(n||0).toLocaleString('fa-IR')+' ریال';
-const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safe(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
 
-function message(t){
- document.getElementById('notice').textContent=t;
+function money(value){
+ return Number(value || 0).toLocaleString('fa-IR') + ' ریال';
+}
+
+function message(value){
+ document.getElementById('notice').textContent = value;
+}
+
+function showError(error){
+ console.error('PHAMINO DATABASE ERROR:',error);
+ const parts = [
+  error?.message,
+  error?.code ? 'کد: '+error.code : '',
+  error?.details ? 'جزئیات: '+error.details : '',
+  error?.hint ? 'راهنما: '+error.hint : ''
+ ].filter(Boolean);
+ message('خطای دریافت اطلاعات: '+(parts.join(' | ') || 'خطای ناشناخته'));
 }
 
 async function loadData(){
  try{
-  const c=await db.from('categories').select('*');
+  if(!db){
+   throw new Error('کتابخانه Supabase بارگذاری نشده است.');
+  }
+
+  message('در حال دریافت دسته‌بندی‌ها...');
+
+  const c = await db.from('categories').select('id,name');
   if(c.error) throw c.error;
-  categories=c.data||[];
-  const p=await db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+  categories = (c.data || []).filter(x=>allowedCategories.includes(x.name));
+
+  message('در حال دریافت محصولات...');
+
+  const p = await db.from('products')
+   .select('id,name,description,price,stock,image_url,category_id,is_active,created_at')
+   .eq('is_active',true)
+   .order('created_at',{ascending:false});
+
   if(p.error) throw p.error;
-  products=p.data||[];
+
+  const allowedIds = categories.map(x=>String(x.id));
+  products = (p.data || []).filter(x=>
+   x.category_id !== null && allowedIds.includes(String(x.category_id))
+  );
+
   renderCategories();
   renderProducts();
-  message('فروشگاه با موفقیت به پایگاه داده متصل شد.');
- }catch(e){
-  console.error(e);
-  message('خطا در دریافت اطلاعات فروشگاه. تنظیمات پایگاه داده را بررسی کنید.');
+
+  message('اتصال به پایگاه داده موفق بود. محصولات: '+products.length);
+
+ }catch(error){
+  showError(error);
  }
 }
 
 function renderCategories(){
- const el=document.getElementById('categories');
- el.innerHTML='<button class="active" onclick="chooseCategory(\'all\',this)">همه محصولات</button>';
- const sel=document.getElementById('pCategory');
- sel.innerHTML='<option value="">بدون دسته‌بندی</option>';
+ const el = document.getElementById('categories');
+ const sel = document.getElementById('pCategory');
+
+ el.innerHTML = '<button class="active" onclick="chooseCategory(\'all\',this)">همه محصولات</button>';
+ sel.innerHTML = '<option value="">انتخاب دسته‌بندی</option>';
+
  categories.forEach(c=>{
-  el.innerHTML+=`<button onclick="chooseCategory('${safe(c.id)}',this)">${safe(c.name)}</button>`;
-  sel.innerHTML+=`<option value="${safe(c.id)}">${safe(c.name)}</option>`;
+  el.innerHTML += `<button onclick="chooseCategory('${safe(c.id)}',this)">${safe(c.name)}</button>`;
+  sel.innerHTML += `<option value="${safe(c.id)}">${safe(c.name)}</option>`;
  });
 }
 
 function chooseCategory(id,btn){
- selectedCategory=id;
+ selectedCategory = id;
  document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
  renderProducts();
 }
 
 function renderProducts(){
- const q=document.getElementById('search').value.trim().toLowerCase();
- const list=products.filter(p=>{
-  const match=String(p.name||'').toLowerCase().includes(q) || String(p.description||'').toLowerCase().includes(q);
-  const cat=selectedCategory==='all'||String(p.category_id)===String(selectedCategory);
-  return match&&cat;
+ const q = document.getElementById('search').value.trim().toLowerCase();
+
+ const list = products.filter(p=>{
+  const match = String(p.name || '').toLowerCase().includes(q) ||
+   String(p.description || '').toLowerCase().includes(q);
+  const cat = selectedCategory === 'all' ||
+   String(p.category_id) === String(selectedCategory);
+  return match && cat;
  });
- const el=document.getElementById('productGrid');
+
+ const el = document.getElementById('productGrid');
+
  if(!list.length){
-  el.innerHTML='<p class="muted">هنوز محصولی برای نمایش ثبت نشده است.</p>';
+  el.innerHTML = '<p class="muted">هنوز محصولی برای نمایش ثبت نشده است.</p>';
   return;
  }
- el.innerHTML=list.map(p=>`
+
+ el.innerHTML = list.map(p=>`
  <article class="card">
-  <div class="product-image">${p.image_url?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}" onerror="this.remove()">`:'✿'}</div>
+  <div class="product-image">
+   ${p.image_url ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}" onerror="this.remove()">` : '✿'}
+  </div>
   <h3>${safe(p.name)}</h3>
-  <p class="muted">${safe(p.description||'')}</p>
+  <p class="muted">${safe(p.description || '')}</p>
   <p class="price">${money(p.price)}</p>
   <p class="muted">${Number(p.stock)>0?'موجود':'ناموجود'}</p>
   <button ${Number(p.stock)<=0?'disabled':''} onclick="addCart(${Number(p.id)})">افزودن به سبد</button>
@@ -194,26 +249,39 @@ function renderProducts(){
 }
 
 function addCart(id){
- const p=products.find(x=>Number(x.id)===id);
- if(!p||Number(p.stock)<=0)return;
- const item=cart.find(x=>x.id===id);
+ const p = products.find(x=>Number(x.id)===id);
+ if(!p || Number(p.stock)<=0) return;
+
+ const item = cart.find(x=>Number(x.id)===id);
  if(item){
-  if(item.qty>=Number(p.stock)){alert('بیشتر از موجودی نمی‌توان انتخاب کرد.');return;}
+  if(item.qty>=Number(p.stock)){
+   alert('بیشتر از موجودی نمی‌توان انتخاب کرد.');
+   return;
+  }
   item.qty++;
- }else cart.push({id:p.id,name:p.name,price:Number(p.price),qty:1,stock:Number(p.stock)});
+ }else{
+  cart.push({id:p.id,name:p.name,price:Number(p.price),qty:1,stock:Number(p.stock)});
+ }
  updateCart();
 }
 
 function updateCart(){
- document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0).toLocaleString('fa-IR');
+ document.getElementById('cartCount').textContent =
+ cart.reduce((a,b)=>a+b.qty,0).toLocaleString('fa-IR');
 }
 
 function showCart(){
  closePanels();
  document.getElementById('cartPanel').classList.remove('hidden');
- const el=document.getElementById('cartItems');
- if(!cart.length){el.textContent='سبد خرید خالی است.';document.getElementById('cartTotal').textContent='';return;}
- el.innerHTML=cart.map((x,i)=>`
+
+ const el = document.getElementById('cartItems');
+ if(!cart.length){
+  el.textContent = 'سبد خرید خالی است.';
+  document.getElementById('cartTotal').textContent = '';
+  return;
+ }
+
+ el.innerHTML = cart.map((x,i)=>`
  <div class="row">
   <div>${safe(x.name)}<br><small>${money(x.price)}</small></div>
   <div>
@@ -221,17 +289,30 @@ function showCart(){
    ${x.qty.toLocaleString('fa-IR')}
    <button onclick="changeQty(${i},1)">+</button>
   </div>
-  <button class="secondary" onclick="cart.splice(${i},1);updateCart();showCart()">حذف</button>
+  <button class="secondary" onclick="removeCart(${i})">حذف</button>
  </div>`).join('');
- document.getElementById('cartTotal').innerHTML='<h3>جمع: '+money(cart.reduce((s,x)=>s+x.price*x.qty,0))+'</h3><p class="muted">این نسخه فقط سبد خرید نمایشی دارد؛ ثبت سفارش و پرداخت آنلاین فعال نشده است.</p>';
+
+ document.getElementById('cartTotal').innerHTML =
+ '<h3>جمع: '+money(cart.reduce((s,x)=>s+x.price*x.qty,0))+'</h3>'+
+ '<p class="muted">سبد خرید فعلاً نمایشی است؛ ثبت سفارش و پرداخت آنلاین هنوز فعال نشده است.</p>';
+}
+
+function removeCart(i){
+ cart.splice(i,1);
+ updateCart();
+ showCart();
 }
 
 function changeQty(i,n){
  const x=cart[i];
- if(n>0&&x.qty>=x.stock){alert('موجودی کافی نیست.');return;}
- x.qty+=n;
- if(x.qty<=0)cart.splice(i,1);
- updateCart();showCart();
+ if(n>0 && x.qty>=x.stock){
+  alert('موجودی کافی نیست.');
+  return;
+ }
+ x.qty += n;
+ if(x.qty<=0) cart.splice(i,1);
+ updateCart();
+ showCart();
 }
 
 function closePanels(){
@@ -245,54 +326,92 @@ function showAdmin(){
 }
 
 async function loginAdmin(){
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
- const status=document.getElementById('adminStatus');
- if(!email||!password){status.textContent='ایمیل و رمز عبور را وارد کنید.';return;}
- status.textContent='در حال بررسی...';
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){status.textContent='ورود ناموفق بود. اطلاعات را بررسی کنید.';return;}
- const check=await db.from('admin_users').select('*').eq('user_id',data.user.id).maybeSingle();
- if(check.error||!check.data){
-  await db.auth.signOut();
-  status.textContent='این حساب دسترسی مدیریت ندارد.';
+ const email = document.getElementById('email').value.trim();
+ const password = document.getElementById('password').value;
+ const status = document.getElementById('adminStatus');
+
+ if(!email || !password){
+  status.textContent = 'ایمیل و رمز عبور را وارد کنید.';
   return;
  }
- isAdmin=true;
- document.getElementById('adminContent').classList.remove('hidden');
- status.textContent='ورود مدیر با موفقیت انجام شد.';
- renderAdminProducts();
+
+ status.textContent = 'در حال بررسی...';
+
+ try{
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+  if(error) throw error;
+
+  const check = await db.from('admin_users')
+   .select('user_id')
+   .eq('user_id',data.user.id)
+   .maybeSingle();
+
+  if(check.error) throw check.error;
+
+  if(!check.data){
+   await db.auth.signOut();
+   status.textContent = 'این حساب دسترسی مدیریت ندارد.';
+   return;
+  }
+
+  isAdmin = true;
+  document.getElementById('adminContent').classList.remove('hidden');
+  status.textContent = 'ورود مدیر موفق بود.';
+  renderAdminProducts();
+
+ }catch(error){
+  status.textContent = 'خطای ورود: '+(error.message || 'خطای ناشناخته');
+ }
 }
 
 async function logoutAdmin(){
  await db.auth.signOut();
- isAdmin=false;
+ isAdmin = false;
  document.getElementById('adminContent').classList.add('hidden');
- document.getElementById('adminStatus').textContent='از حساب مدیریت خارج شدید.';
+ document.getElementById('adminStatus').textContent = 'از حساب مدیریت خارج شدید.';
 }
 
 async function addProduct(){
- if(!isAdmin){alert('ابتدا وارد حساب مدیریت شوید.');return;}
- const name=document.getElementById('pName').value.trim();
- const description=document.getElementById('pDescription').value.trim();
- const price=Number(document.getElementById('pPrice').value);
- const stock=Number(document.getElementById('pStock').value);
- const image_url=document.getElementById('pImage').value.trim();
- const category_id=document.getElementById('pCategory').value||null;
- if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){
-  alert('نام، قیمت و موجودی را درست وارد کنید.');return;
+ if(!isAdmin){
+  alert('ابتدا وارد حساب مدیریت شوید.');
+  return;
  }
- const {error}=await db.from('products').insert([{name,description,price,stock,image_url,category_id,is_active:true}]);
- if(error){alert('ثبت محصول ناموفق بود: '+error.message);return;}
- ['pName','pDescription','pPrice','pStock','pImage'].forEach(id=>document.getElementById(id).value='');
+
+ const name = document.getElementById('pName').value.trim();
+ const description = document.getElementById('pDescription').value.trim();
+ const price = Number(document.getElementById('pPrice').value);
+ const stock = Number(document.getElementById('pStock').value);
+ const image_url = document.getElementById('pImage').value.trim();
+ const category_id = document.getElementById('pCategory').value || null;
+
+ if(!name || !category_id || !Number.isFinite(price) || price<0 ||
+    !Number.isInteger(stock) || stock<0){
+  alert('نام، دسته‌بندی، قیمت و موجودی را درست وارد کنید.');
+  return;
+ }
+
+ const {error} = await db.from('products').insert([{
+  name,description,price,stock,image_url,category_id,is_active:true
+ }]);
+
+ if(error){
+  alert('خطای ثبت محصول: '+error.message);
+  return;
+ }
+
+ ['pName','pDescription','pPrice','pStock','pImage'].forEach(id=>{
+  document.getElementById(id).value='';
+ });
+
  await loadData();
  renderAdminProducts();
  alert('محصول ثبت شد.');
 }
 
 function renderAdminProducts(){
- if(!isAdmin)return;
- document.getElementById('adminProducts').innerHTML=products.map(p=>`
+ if(!isAdmin) return;
+
+ document.getElementById('adminProducts').innerHTML = products.map(p=>`
  <div class="row">
   <span>${safe(p.name)} - ${money(p.price)}</span>
   <button class="secondary" onclick="deactivateProduct(${Number(p.id)})">غیرفعال‌کردن</button>
@@ -300,15 +419,30 @@ function renderAdminProducts(){
 }
 
 async function deactivateProduct(id){
- if(!isAdmin)return;
- if(!confirm('این محصول از فروشگاه پنهان شود؟'))return;
- const {error}=await db.from('products').update({is_active:false}).eq('id',id);
- if(error){alert('عملیات ناموفق بود.');return;}
+ if(!isAdmin) return;
+ if(!confirm('این محصول از فروشگاه پنهان شود؟')) return;
+
+ const {error} = await db.from('products')
+  .update({is_active:false}).eq('id',id);
+
+ if(error){
+  alert('خطای عملیات: '+error.message);
+  return;
+ }
+
  await loadData();
  renderAdminProducts();
 }
 
-loadData();
+try{
+ if(!window.supabase){
+  throw new Error('کتابخانه Supabase بارگذاری نشده است. اتصال اینترنت را بررسی کنید.');
+ }
+ db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ loadData();
+}catch(error){
+ showError(error);
+}
 </script>
 </body>
 </html>
