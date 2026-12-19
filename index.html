@@ -1,139 +1,622 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087c58">
-<title>داروخانه شبانه روزی دکتر بیکی‌حسن</title>
+<meta name="description" content="فروشگاه اینترنتی داروخانه شبانه روزی دکتر بیکی حسن">
+<title>Phamino | همراه سلامت شما</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f5f8f7;color:#25352f}
-header{background:#087c58;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:19px;font-weight:bold}
-.logo small{display:block;font-size:11px;margin-top:7px;font-weight:normal}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-family:inherit}
-.cart-btn{background:white;color:#087c58;font-weight:bold}
-.hero{background:linear-gradient(120deg,#087c58,#22a477);color:white;padding:35px 6%;text-align:center}
-.hero h1{font-size:25px}
-.hero p{line-height:2}
-.search{width:min(550px,95%);padding:15px;border:0;border-radius:12px;font-family:inherit;margin-top:15px;outline:none}
-.container{max-width:1150px;margin:auto;padding:24px 16px}
-h2{font-size:20px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.category{background:white;padding:18px 8px;text-align:center;border-radius:13px;cursor:pointer;border:1px solid #e8efeb}
-.category:hover{border-color:#087c58;color:#087c58}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.product{background:white;border-radius:14px;padding:15px;border:1px solid #edf0ee}
-.product-img{height:125px;background:#eaf5f0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:48px}
-.product h3{font-size:14px;min-height:38px}
-.price{font-weight:bold;color:#087c58}
-.product button,.primary{background:#087c58;color:white;width:100%;margin-top:10px}
-.product button:disabled{background:#aaa;cursor:not-allowed}
-.panel{background:white;padding:20px;border-radius:14px;margin-top:25px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee}
-.remove{background:#fff0f0;color:#c33;padding:7px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ddd;border-radius:9px;font-family:inherit}
-label{font-size:13px}
-footer{background:#173d32;color:white;text-align:center;padding:25px;margin-top:35px;line-height:2}
-.empty{text-align:center;color:#888;padding:20px}
-@media(max-width:700px){
-.products{grid-template-columns:repeat(2,1fr)}
-.categories{grid-template-columns:repeat(2,1fr)}
-.logo{font-size:15px}
-.hero h1{font-size:21px}
+:root{
+ --green:#087c58;
+ --dark:#07513d;
+ --light:#eaf7f1;
+ --gold:#e4b95e;
+ --bg:#f5f8f6;
+ --text:#263a32;
+ --muted:#78877f;
+ --white:#fff;
 }
-@media(min-width:1000px){
-.container{padding-top:35px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.topbar{
+ background:var(--dark);
+ color:white;
+ text-align:center;
+ padding:9px;
+ font-size:12px;
+}
+.header{
+ background:white;
+ padding:16px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ box-shadow:0 3px 15px #00000008;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.brand-icon{
+ width:53px;height:53px;
+ border-radius:15px;
+ background:var(--green);
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+}
+.brand-name{
+ font-size:27px;
+ font-weight:bold;
+ color:var(--green);
+ letter-spacing:-1px;
+}
+.brand-sub{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:4px;
+}
+.pharmacy-name{
+ border-right:1px solid #ddd;
+ padding-right:17px;
+ font-size:13px;
+ line-height:2;
+ font-weight:bold;
+}
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.cart-btn{
+ background:var(--green);
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:12px;
+ font-weight:bold;
+}
+.nav{
+ background:var(--green);
+ color:white;
+ display:flex;
+ justify-content:center;
+ gap:38px;
+ padding:13px;
+ font-size:13px;
+}
+.nav a:hover{color:#d6f6e6}
+
+.hero{
+ margin:22px auto;
+ max-width:1450px;
+ width:95%;
+ min-height:310px;
+ border-radius:22px;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 80% 30%,#3db58d 0,transparent 30%),
+ linear-gradient(110deg,#07533e,#0b9970);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:40px 8%;
+ color:white;
+ position:relative;
+}
+.hero-content{max-width:600px;z-index:1}
+.hero h1{font-size:42px;margin:0 0 10px}
+.hero h2{font-size:25px;margin:0 0 18px}
+.hero p{line-height:2;color:#e4fff2}
+.hero-symbol{
+ font-size:150px;
+ opacity:.9;
+ text-shadow:0 10px 35px #003d2a;
+}
+.hero-btn{
+ background:white;
+ color:var(--green);
+ padding:13px 24px;
+ border-radius:12px;
+ border:0;
+ font-weight:bold;
+ margin-top:12px;
+}
+
+.container{
+ width:94%;
+ max-width:1250px;
+ margin:35px auto;
+}
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:20px;
+}
+.section-title h2{font-size:20px}
+.section-title span{font-size:12px;color:var(--muted)}
+
+.categories{
+ display:grid;
+ grid-template-columns:repeat(6,1fr);
+ gap:14px;
+}
+.category{
+ background:white;
+ border:1px solid #e9efeb;
+ border-radius:16px;
+ padding:22px 8px;
+ text-align:center;
+ transition:.2s;
+ cursor:pointer;
+}
+.category:hover,.category.active{
+ border-color:var(--green);
+ background:var(--light);
+ transform:translateY(-3px);
+}
+.category-icon{font-size:35px;margin-bottom:12px}
+.category-name{font-size:13px;font-weight:bold}
+
+.search-area{
+ margin:32px 0;
+ display:flex;
+ gap:10px;
+}
+.search-area input{
+ flex:1;
+ padding:15px 18px;
+ border:1px solid #e0e8e3;
+ border-radius:12px;
+ outline:none;
+ background:white;
+ font-size:14px;
+}
+.search-area input:focus{border-color:var(--green)}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.product{
+ background:white;
+ border:1px solid #e9efeb;
+ border-radius:17px;
+ padding:15px;
+ transition:.2s;
+}
+.product:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 25px #003d2010;
+}
+.product-image{
+ height:145px;
+ background:var(--light);
+ border-radius:13px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:65px;
+}
+.product h3{font-size:14px;min-height:40px}
+.product-category{font-size:11px;color:var(--muted)}
+.product-price{
+ color:var(--green);
+ font-size:17px;
+ font-weight:bold;
+ margin:14px 0;
+}
+.add-btn{
+ width:100%;
+ border:0;
+ background:var(--green);
+ color:white;
+ border-radius:10px;
+ padding:12px;
+}
+.add-btn:hover{background:var(--dark)}
+.empty{
+ grid-column:1/-1;
+ background:white;
+ border-radius:14px;
+ padding:30px;
+ text-align:center;
+ color:var(--muted);
+}
+
+.delivery{
+ background:linear-gradient(110deg,#e0f5e9,#f5fff8);
+ border-radius:20px;
+ padding:27px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:35px;
+ gap:20px;
+}
+.delivery h2{color:var(--dark)}
+.delivery p{line-height:2;font-size:13px}
+.delivery-icon{font-size:65px}
+
+.panel{
+ background:white;
+ border-radius:17px;
+ padding:22px;
+ margin-top:30px;
+ border:1px solid #e9efeb;
+}
+.panel h2{font-size:19px}
+.cart-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:14px 0;
+ border-bottom:1px solid #eee;
+ font-size:13px;
+}
+.qty button{
+ background:var(--light);
+ color:var(--green);
+ border:0;
+ border-radius:7px;
+ padding:7px 11px;
+ font-size:16px;
+}
+.remove{
+ background:#fff0f0;
+ color:#c33;
+ border:0;
+ border-radius:7px;
+ padding:8px;
+}
+.total{
+ text-align:left;
+ font-size:19px;
+ font-weight:bold;
+ color:var(--green);
+ margin-top:20px;
+}
+.primary{
+ background:var(--green);
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:14px 20px;
+ width:100%;
+ margin-top:15px;
+ font-weight:bold;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.field label{
+ display:block;
+ font-size:12px;
+ margin-bottom:6px;
+}
+.field input,.field select,.field textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #dce5df;
+ border-radius:9px;
+ outline:none;
+}
+.field.full{grid-column:1/-1}
+.payment-info{
+ background:#f0f8f3;
+ padding:13px;
+ border-radius:10px;
+ font-size:12px;
+ line-height:2;
+ margin-top:15px;
+}
+footer{
+ background:#073f30;
+ color:white;
+ margin-top:50px;
+ padding:35px 6%;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:25px;
+ line-height:2;
+}
+footer p,footer a{font-size:12px;color:#d7e9df}
+.copyright{
+ border-top:1px solid #ffffff30;
+ margin-top:25px;
+ padding-top:18px;
+ text-align:center;
+ font-size:11px;
+ color:#bcd4c7;
+}
+.notice{
+ font-size:11px;
+ color:var(--muted);
+ line-height:2;
+ margin-top:20px;
+}
+
+@media(max-width:850px){
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .pharmacy-name{display:none}
+ .hero h1{font-size:32px}
+ .hero-symbol{font-size:100px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .header{padding:12px 4%}
+ .brand-name{font-size:21px}
+ .brand-icon{width:43px;height:43px}
+ .brand-sub{font-size:9px}
+ .nav{gap:20px;font-size:11px}
+ .hero{
+  min-height:270px;
+  padding:30px 7%;
+ }
+ .hero h1{font-size:29px}
+ .hero h2{font-size:20px}
+ .hero-symbol{font-size:65px}
+ .categories{grid-template-columns:repeat(3,1fr);gap:8px}
+ .category{padding:15px 4px}
+ .category-icon{font-size:27px}
+ .category-name{font-size:10px}
+ .products{gap:10px}
+ .product{padding:10px}
+ .product-image{height:110px;font-size:48px}
+ .product h3{font-size:12px}
+ .product-price{font-size:14px}
+ .add-btn{font-size:11px;padding:10px 5px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .delivery-icon{font-size:42px}
+ .footer-grid{grid-template-columns:1fr}
+ .cart-row{flex-wrap:wrap}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="logo">
-✚ داروخانه شبانه روزی دکتر بیکی‌حسن
-<small>فروشگاه اینترنتی محصولات مجاز داروخانه</small>
+<div class="topbar">
+🚚 ارسال سفارش به اصفهان و شهرهای اطراف
 </div>
-<button class="cart-btn" onclick="goCart()">🛒 سبد خرید <span id="count">۰</span></button>
+
+<header class="header">
+ <div class="brand">
+  <div class="brand-icon">✚</div>
+  <div>
+   <div class="brand-name">Phamino</div>
+   <div class="brand-sub">Your Health, Our Priority</div>
+  </div>
+  <div class="pharmacy-name">
+   داروخانه شبانه روزی<br>
+   دکتر بیکی‌حسن
+  </div>
+ </div>
+ <div class="header-actions">
+  <button class="cart-btn" onclick="goCart()">
+   🛒 سبد خرید <span id="count">۰</span>
+  </button>
+ </div>
 </header>
 
+<nav class="nav">
+ <a href="#">خانه</a>
+ <a href="#categories">دسته‌بندی‌ها</a>
+ <a href="#products">محصولات</a>
+ <a href="#about">درباره ما</a>
+</nav>
+
 <section class="hero">
-<h1>به فروشگاه داروخانه دکتر بیکی‌حسن خوش آمدید</h1>
-<p>محصولات سلامت، بهداشتی و مراقبتی را آسان‌تر پیدا کنید.</p>
-<input class="search" id="search" placeholder="🔍 نام محصول را جستجو کنید..." oninput="renderProducts()">
+ <div class="hero-content">
+  <h1>Phamino</h1>
+  <h2>همراه سلامت شما</h2>
+  <p>
+   محصولات سلامت، بهداشتی و مراقبتی
+   <br>
+   با کیفیت و قیمت مناسب
+  </p>
+  <button class="hero-btn" onclick="goProducts()">
+   مشاهده محصولات ←
+  </button>
+ </div>
+ <div class="hero-symbol">✚</div>
 </section>
 
 <main class="container">
 
-<h2>دسته‌بندی محصولات</h2>
-<div class="categories">
-<div class="category" onclick="filter('آرایشی و بهداشتی')">🧴<br>آرایشی و بهداشتی</div>
-<div class="category" onclick="filter('مادر و کودک')">👶<br>مادر و کودک</div>
-<div class="category" onclick="filter('تجهیزات پزشکی')">🩺<br>تجهیزات پزشکی</div>
-<div class="category" onclick="filter('مکمل‌های مجاز')">💊<br>مکمل‌های مجاز</div>
-<div class="category" onclick="filter('سلامت')">❤️<br>سلامت</div>
-<div class="category" onclick="filter('همه')">🛍️<br>همه محصولات</div>
+<section id="categories">
+ <div class="section-title">
+  <h2>دسته‌بندی محصولات</h2>
+  <span>انتخاب آسان محصولات</span>
+ </div>
+
+ <div class="categories">
+  <div class="category active" onclick="filter('همه',this)">
+   <div class="category-icon">▦</div>
+   <div class="category-name">همه محصولات</div>
+  </div>
+  <div class="category" onclick="filter('آرایشی و بهداشتی',this)">
+   <div class="category-icon">🧴</div>
+   <div class="category-name">آرایشی و بهداشتی</div>
+  </div>
+  <div class="category" onclick="filter('مادر و کودک',this)">
+   <div class="category-icon">👶</div>
+   <div class="category-name">مادر و کودک</div>
+  </div>
+  <div class="category" onclick="filter('تجهیزات پزشکی',this)">
+   <div class="category-icon">🩺</div>
+   <div class="category-name">تجهیزات پزشکی</div>
+  </div>
+  <div class="category" onclick="filter('مکمل‌های مجاز',this)">
+   <div class="category-icon">💊</div>
+   <div class="category-name">مکمل‌های مجاز</div>
+  </div>
+  <div class="category" onclick="filter('سلامت',this)">
+   <div class="category-icon">❤️</div>
+   <div class="category-name">سلامت</div>
+  </div>
+ </div>
+</section>
+
+<div class="search-area">
+ <input id="search" placeholder="🔍 جست‌وجوی نام محصول..." oninput="renderProducts()">
 </div>
 
-<h2 style="margin-top:32px">محصولات فروشگاه</h2>
-<div class="products" id="products"></div>
+<section id="products">
+ <div class="section-title">
+  <h2>محصولات فروشگاه</h2>
+  <span>محصولات نمونه</span>
+ </div>
+ <div class="products" id="productList"></div>
+</section>
+
+<section class="delivery">
+ <div>
+  <h2>خرید آسان با Phamino</h2>
+  <p>سفارش خود را ثبت کنید و در اصفهان و شهرهای اطراف تحویل بگیرید.</p>
+ </div>
+ <div class="delivery-icon">🚚</div>
+</section>
 
 <section class="panel" id="cart">
-<h2>🛒 سبد خرید شما</h2>
-<div id="cartItems" class="empty">سبد خرید شما خالی است.</div>
-<div id="total" style="font-weight:bold;margin-top:15px"></div>
-<button class="primary" onclick="checkout()">ادامه و ثبت سفارش</button>
+ <h2>🛒 سبد خرید شما</h2>
+ <div id="cartItems" class="empty">سبد خرید شما خالی است.</div>
+ <div class="total" id="total"></div>
+ <button class="primary" onclick="checkout()">ادامه و ثبت سفارش</button>
 </section>
 
 <section class="panel" id="checkout" style="display:none">
-<h2>📦 اطلاعات سفارش</h2>
-<p style="font-size:12px;color:#777">این فرم فعلاً نمایشی است و اطلاعات را ارسال یا ذخیره نمی‌کند.</p>
-<label>نام و نام خانوادگی</label>
-<input id="customer" placeholder="نام مشتری">
-<label>شماره موبایل</label>
-<input id="phone" inputmode="tel" placeholder="09xxxxxxxxx">
-<label>شهر</label>
-<select id="city">
-<option value="">انتخاب شهر</option>
-<option>اصفهان</option>
-<option>خمینی‌شهر</option>
-<option>شاهین‌شهر</option>
-<option>نجف‌آباد</option>
-<option>فلاورجان</option>
-<option>سایر شهرهای اطراف اصفهان</option>
-</select>
-<label>نشانی کامل</label>
-<textarea id="address" rows="3" placeholder="نشانی دقیق، پلاک و واحد"></textarea>
-<label>روش پرداخت</label>
-<select id="payment">
-<option>پرداخت آنلاین (پس از راه‌اندازی درگاه)</option>
-<option>پرداخت هنگام تحویل (در محدوده‌های مجاز)</option>
-</select>
-<button class="primary" onclick="submitOrder()">بررسی اطلاعات سفارش</button>
-<div id="message"></div>
+ <h2>📦 اطلاعات سفارش</h2>
+ <p style="font-size:12px;color:#78877f">
+  لطفاً اطلاعات تحویل سفارش را وارد کنید.
+ </p>
+
+ <div class="form-grid">
+  <div class="field">
+   <label>نام و نام خانوادگی</label>
+   <input id="customer" placeholder="نام مشتری">
+  </div>
+
+  <div class="field">
+   <label>شماره موبایل</label>
+   <input id="phone" inputmode="numeric" placeholder="09xxxxxxxxx">
+  </div>
+
+  <div class="field">
+   <label>شهر محل تحویل</label>
+   <select id="city">
+    <option value="">انتخاب شهر</option>
+    <option>اصفهان</option>
+    <option>خمینی‌شهر</option>
+    <option>شاهین‌شهر</option>
+    <option>نجف‌آباد</option>
+    <option>فلاورجان</option>
+    <option>سایر شهرهای اطراف اصفهان</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label>کد پستی</label>
+   <input id="postal" inputmode="numeric" placeholder="اختیاری">
+  </div>
+
+  <div class="field full">
+   <label>نشانی کامل</label>
+   <textarea id="address" rows="3" placeholder="خیابان، کوچه، پلاک و واحد"></textarea>
+  </div>
+
+  <div class="field full">
+   <label>روش پرداخت</label>
+   <select id="payment">
+    <option value="online">پرداخت آنلاین</option>
+    <option value="delivery">پرداخت هنگام تحویل</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="payment-info">
+  🔒 درگاه بانکی پس از اتصال سرویس پرداخت فعال می‌شود.
+  ثبت سفارش و پرداخت واقعی در این نسخه هنوز فعال نیست.
+ </div>
+
+ <button class="primary" onclick="submitOrder()">
+  بررسی اطلاعات سفارش
+ </button>
+ <div id="message"></div>
 </section>
+
+<p class="notice">
+ توجه: محصولات نمایش‌داده‌شده نمونه هستند و قیمت و موجودی آن‌ها واقعی نیست.
+ فروش اقلام دارویی و محصولات محدودشده فقط با رعایت مقررات و مجوزهای مربوط انجام خواهد شد.
+</p>
 
 </main>
 
-<footer>
-<strong>داروخانه شبانه روزی دکتر بیکی‌حسن</strong>
-<br>فروش محصولات مجاز داروخانه
-<br>محدوده ارسال: اصفهان و شهرهای اطراف
-<br><small>نسخه اولیه فروشگاه اینترنتی</small>
+<footer id="about">
+ <div class="footer-grid">
+  <div>
+   <h2>Phamino ✚</h2>
+   <strong>همراه سلامت شما</strong>
+   <p>
+    فروشگاه اینترنتی داروخانه شبانه روزی دکتر بیکی‌حسن.
+    تجربه خرید آسان محصولات مجاز سلامت و بهداشتی.
+   </p>
+  </div>
+  <div>
+   <h3>دسترسی سریع</h3>
+   <p><a href="#categories">دسته‌بندی محصولات</a></p>
+   <p><a href="#products">فروشگاه</a></p>
+   <p><a href="#cart">سبد خرید</a></p>
+  </div>
+  <div>
+   <h3>خدمات فروشگاه</h3>
+   <p>ارسال در اصفهان و اطراف</p>
+   <p>پرداخت آنلاین و هنگام تحویل</p>
+   <p>پشتیبانی مشتریان</p>
+  </div>
+ </div>
+ <div class="copyright">
+  Phamino © 2026 | همراه سلامت شما ❤️
+ </div>
 </footer>
 
 <script>
 const products=[
-{id:1,name:"کرم مرطوب‌کننده",cat:"آرایشی و بهداشتی",price:180000,icon:"🧴"},
-{id:2,name:"شامپو مراقبتی",cat:"آرایشی و بهداشتی",price:145000,icon:"🧴"},
-{id:3,name:"شیشه شیر کودک",cat:"مادر و کودک",price:220000,icon:"🍼"},
-{id:4,name:"دماسنج دیجیتال",cat:"تجهیزات پزشکی",price:250000,icon:"🌡️"},
-{id:5,name:"فشارسنج دیجیتال",cat:"تجهیزات پزشکی",price:950000,icon:"🩺"},
-{id:6,name:"مکمل مجاز نمونه",cat:"مکمل‌های مجاز",price:320000,icon:"💊"},
-{id:7,name:"ماسک بهداشتی",cat:"سلامت",price:75000,icon:"😷"},
-{id:8,name:"ضدعفونی‌کننده دست",cat:"سلامت",price:95000,icon:"🧴"}
+ {id:1,name:"کرم مرطوب‌کننده",cat:"آرایشی و بهداشتی",price:180000,icon:"🧴"},
+ {id:2,name:"شامپو مراقبتی",cat:"آرایشی و بهداشتی",price:145000,icon:"🧴"},
+ {id:3,name:"شیشه شیر کودک",cat:"مادر و کودک",price:220000,icon:"🍼"},
+ {id:4,name:"دماسنج دیجیتال",cat:"تجهیزات پزشکی",price:250000,icon:"🌡️"},
+ {id:5,name:"فشارسنج دیجیتال",cat:"تجهیزات پزشکی",price:950000,icon:"🩺"},
+ {id:6,name:"مکمل مجاز نمونه",cat:"مکمل‌های مجاز",price:320000,icon:"💊"},
+ {id:7,name:"ماسک بهداشتی",cat:"سلامت",price:75000,icon:"😷"},
+ {id:8,name:"ضدعفونی‌کننده دست",cat:"سلامت",price:95000,icon:"🧴"}
 ];
 
 let cart=[];
@@ -142,92 +625,107 @@ let activeCategory="همه";
 const money=n=>new Intl.NumberFormat("fa-IR").format(n)+" تومان";
 
 function renderProducts(){
-const q=document.getElementById("search").value.trim().toLowerCase();
-const list=products.filter(p=>
-(p.name.toLowerCase().includes(q)) &&
-(activeCategory==="همه"||p.cat===activeCategory)
-);
-document.getElementById("products").innerHTML=list.length?
-list.map(p=>`
-<div class="product">
-<div class="product-img">${p.icon}</div>
-<h3>${p.name}</h3>
-<div style="font-size:11px;color:#888">${p.cat}</div>
-<p class="price">${money(p.price)}</p>
-<button onclick="add(${p.id})">افزودن به سبد خرید</button>
-</div>`).join("")
-:'<p class="empty">محصولی پیدا نشد.</p>';
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=products.filter(p=>
+  p.name.toLowerCase().includes(q)&&
+  (activeCategory==="همه"||p.cat===activeCategory)
+ );
+
+ document.getElementById("productList").innerHTML=list.length?
+ list.map(p=>`
+  <article class="product">
+   <div class="product-image">${p.icon}</div>
+   <h3>${p.name}</h3>
+   <div class="product-category">${p.cat}</div>
+   <div class="product-price">${money(p.price)}</div>
+   <button class="add-btn" onclick="add(${p.id})">
+    افزودن به سبد خرید 🛒
+   </button>
+  </article>
+ `).join(""):'<div class="empty">محصولی پیدا نشد.</div>';
 }
 
-function filter(cat){
-activeCategory=cat;
-renderProducts();
-window.scrollTo({top:350,behavior:"smooth"});
+function filter(cat,el){
+ activeCategory=cat;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ renderProducts();
 }
 
 function add(id){
-const p=products.find(x=>x.id===id);
-const old=cart.find(x=>x.id===id);
-if(old)old.qty++;
-else cart.push({...p,qty:1});
-renderCart();
+ const p=products.find(x=>x.id===id);
+ const old=cart.find(x=>x.id===id);
+ if(old)old.qty++;
+ else cart.push({...p,qty:1});
+ renderCart();
 }
 
 function changeQty(id,n){
-const item=cart.find(x=>x.id===id);
-if(!item)return;
-item.qty+=n;
-if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-renderCart();
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=n;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ renderCart();
 }
 
 function renderCart(){
-document.getElementById("count").textContent=
-new Intl.NumberFormat("fa-IR").format(cart.reduce((s,x)=>s+x.qty,0));
+ const count=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("count").textContent=
+ new Intl.NumberFormat("fa-IR").format(count);
 
-document.getElementById("cartItems").innerHTML=cart.length?
-cart.map(x=>`
-<div class="cart-item">
-<div>${x.name}<br><small>${money(x.price)}</small></div>
-<div>
-<button onclick="changeQty(${x.id},-1)">−</button>
-${x.qty}
-<button onclick="changeQty(${x.id},1)">+</button>
-</div>
-<button class="remove" onclick="changeQty(${x.id},-${x.qty})">حذف</button>
-</div>`).join("")
-:'<div class="empty">سبد خرید شما خالی است.</div>';
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map(x=>`
+  <div class="cart-row">
+   <div>
+    <strong>${x.name}</strong>
+    <br><small>${money(x.price)}</small>
+   </div>
+   <div class="qty">
+    <button onclick="changeQty(${x.id},-1)">−</button>
+    ${new Intl.NumberFormat("fa-IR").format(x.qty)}
+    <button onclick="changeQty(${x.id},1)">+</button>
+   </div>
+   <button class="remove" onclick="changeQty(${x.id},-${x.qty})">حذف</button>
+  </div>
+ `).join(""):'<div class="empty">سبد خرید شما خالی است.</div>';
 
-document.getElementById("total").textContent=
-cart.length?"جمع کل: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0)):"";
+ document.getElementById("total").textContent=cart.length?
+ "جمع کل: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0)):"";
 }
 
 function goCart(){
-document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+ document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+}
+function goProducts(){
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 
 function checkout(){
-if(!cart.length){alert("ابتدا محصولی به سبد خرید اضافه کنید.");return;}
-document.getElementById("checkout").style.display="block";
-document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+ if(!cart.length){
+  alert("ابتدا محصولی به سبد خرید اضافه کنید.");
+  return;
+ }
+ document.getElementById("checkout").style.display="block";
+ document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
 }
 
 function submitOrder(){
-const name=document.getElementById("customer").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const city=document.getElementById("city").value;
-const address=document.getElementById("address").value.trim();
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const city=document.getElementById("city").value;
+ const address=document.getElementById("address").value.trim();
 
-if(!name||!phone||!city||!address){
-alert("لطفاً تمام اطلاعات ضروری را تکمیل کنید.");
-return;
-}
-if(!/^09\d{9}$/.test(phone)){
-alert("شماره موبایل باید ۱۱ رقم و با 09 شروع شود.");
-return;
-}
-document.getElementById("message").innerHTML=
-'<p style="color:#087c58">اطلاعات تکمیل شد. برای ثبت واقعی سفارش باید سامانه سفارش‌گیری به سرور متصل شود.</p>';
+ if(!name||!phone||!city||!address){
+  alert("لطفاً اطلاعات ضروری را تکمیل کنید.");
+  return;
+ }
+ if(!/^09\d{9}$/.test(phone)){
+  alert("شماره موبایل باید ۱۱ رقم و با 09 شروع شود.");
+  return;
+ }
+
+ document.getElementById("message").innerHTML=
+ '<p style="color:#087c58;line-height:2">اطلاعات اولیه تکمیل شد. برای ثبت سفارش واقعی، اتصال به پایگاه داده و سامانه سفارش‌گیری لازم است.</p>';
 }
 
 renderProducts();
