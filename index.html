@@ -246,11 +246,24 @@ async function loadData(){
 }
 function renderCategories(){
  const el=document.getElementById('categoriesList'),sel=document.getElementById('pCategory');
- el.innerHTML='<button class="active" onclick="chooseCategory(\\'all\\',this)">همه محصولات</button>';
+ el.innerHTML='';
+ const allButton=document.createElement('button');
+ allButton.type='button';
+ allButton.className='active';
+ allButton.textContent='همه محصولات';
+ allButton.addEventListener('click',()=>chooseCategory('all',allButton));
+ el.appendChild(allButton);
  sel.innerHTML='<option value="">بدون دسته‌بندی</option>';
  categories.forEach(c=>{
-  el.innerHTML+=`<button onclick="chooseCategory('${safe(c.id)}',this)">${safe(c.name)}</button>`;
-  sel.innerHTML+=`<option value="${safe(c.id)}">${safe(c.name)}</option>`;
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=c.name;
+  button.addEventListener('click',()=>chooseCategory(String(c.id),button));
+  el.appendChild(button);
+  const option=document.createElement('option');
+  option.value=String(c.id);
+  option.textContent=c.name;
+  sel.appendChild(option);
  });
 }
 function chooseCategory(id,btn){
