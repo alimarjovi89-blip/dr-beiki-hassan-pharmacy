@@ -1,1 +1,237 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c58">
+<title>داروخانه شبانه روزی دکتر بیکی‌حسن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f5f8f7;color:#25352f}
+header{background:#087c58;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:bold}
+.logo small{display:block;font-size:11px;margin-top:7px;font-weight:normal}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-family:inherit}
+.cart-btn{background:white;color:#087c58;font-weight:bold}
+.hero{background:linear-gradient(120deg,#087c58,#22a477);color:white;padding:35px 6%;text-align:center}
+.hero h1{font-size:25px}
+.hero p{line-height:2}
+.search{width:min(550px,95%);padding:15px;border:0;border-radius:12px;font-family:inherit;margin-top:15px;outline:none}
+.container{max-width:1150px;margin:auto;padding:24px 16px}
+h2{font-size:20px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.category{background:white;padding:18px 8px;text-align:center;border-radius:13px;cursor:pointer;border:1px solid #e8efeb}
+.category:hover{border-color:#087c58;color:#087c58}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:white;border-radius:14px;padding:15px;border:1px solid #edf0ee}
+.product-img{height:125px;background:#eaf5f0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.product h3{font-size:14px;min-height:38px}
+.price{font-weight:bold;color:#087c58}
+.product button,.primary{background:#087c58;color:white;width:100%;margin-top:10px}
+.product button:disabled{background:#aaa;cursor:not-allowed}
+.panel{background:white;padding:20px;border-radius:14px;margin-top:25px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee}
+.remove{background:#fff0f0;color:#c33;padding:7px}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ddd;border-radius:9px;font-family:inherit}
+label{font-size:13px}
+footer{background:#173d32;color:white;text-align:center;padding:25px;margin-top:35px;line-height:2}
+.empty{text-align:center;color:#888;padding:20px}
+@media(max-width:700px){
+.products{grid-template-columns:repeat(2,1fr)}
+.categories{grid-template-columns:repeat(2,1fr)}
+.logo{font-size:15px}
+.hero h1{font-size:21px}
+}
+@media(min-width:1000px){
+.container{padding-top:35px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+✚ داروخانه شبانه روزی دکتر بیکی‌حسن
+<small>فروشگاه اینترنتی محصولات مجاز داروخانه</small>
+</div>
+<button class="cart-btn" onclick="goCart()">🛒 سبد خرید <span id="count">۰</span></button>
+</header>
+
+<section class="hero">
+<h1>به فروشگاه داروخانه دکتر بیکی‌حسن خوش آمدید</h1>
+<p>محصولات سلامت، بهداشتی و مراقبتی را آسان‌تر پیدا کنید.</p>
+<input class="search" id="search" placeholder="🔍 نام محصول را جستجو کنید..." oninput="renderProducts()">
+</section>
+
+<main class="container">
+
+<h2>دسته‌بندی محصولات</h2>
+<div class="categories">
+<div class="category" onclick="filter('آرایشی و بهداشتی')">🧴<br>آرایشی و بهداشتی</div>
+<div class="category" onclick="filter('مادر و کودک')">👶<br>مادر و کودک</div>
+<div class="category" onclick="filter('تجهیزات پزشکی')">🩺<br>تجهیزات پزشکی</div>
+<div class="category" onclick="filter('مکمل‌های مجاز')">💊<br>مکمل‌های مجاز</div>
+<div class="category" onclick="filter('سلامت')">❤️<br>سلامت</div>
+<div class="category" onclick="filter('همه')">🛍️<br>همه محصولات</div>
+</div>
+
+<h2 style="margin-top:32px">محصولات فروشگاه</h2>
+<div class="products" id="products"></div>
+
+<section class="panel" id="cart">
+<h2>🛒 سبد خرید شما</h2>
+<div id="cartItems" class="empty">سبد خرید شما خالی است.</div>
+<div id="total" style="font-weight:bold;margin-top:15px"></div>
+<button class="primary" onclick="checkout()">ادامه و ثبت سفارش</button>
+</section>
+
+<section class="panel" id="checkout" style="display:none">
+<h2>📦 اطلاعات سفارش</h2>
+<p style="font-size:12px;color:#777">این فرم فعلاً نمایشی است و اطلاعات را ارسال یا ذخیره نمی‌کند.</p>
+<label>نام و نام خانوادگی</label>
+<input id="customer" placeholder="نام مشتری">
+<label>شماره موبایل</label>
+<input id="phone" inputmode="tel" placeholder="09xxxxxxxxx">
+<label>شهر</label>
+<select id="city">
+<option value="">انتخاب شهر</option>
+<option>اصفهان</option>
+<option>خمینی‌شهر</option>
+<option>شاهین‌شهر</option>
+<option>نجف‌آباد</option>
+<option>فلاورجان</option>
+<option>سایر شهرهای اطراف اصفهان</option>
+</select>
+<label>نشانی کامل</label>
+<textarea id="address" rows="3" placeholder="نشانی دقیق، پلاک و واحد"></textarea>
+<label>روش پرداخت</label>
+<select id="payment">
+<option>پرداخت آنلاین (پس از راه‌اندازی درگاه)</option>
+<option>پرداخت هنگام تحویل (در محدوده‌های مجاز)</option>
+</select>
+<button class="primary" onclick="submitOrder()">بررسی اطلاعات سفارش</button>
+<div id="message"></div>
+</section>
+
+</main>
+
+<footer>
+<strong>داروخانه شبانه روزی دکتر بیکی‌حسن</strong>
+<br>فروش محصولات مجاز داروخانه
+<br>محدوده ارسال: اصفهان و شهرهای اطراف
+<br><small>نسخه اولیه فروشگاه اینترنتی</small>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"کرم مرطوب‌کننده",cat:"آرایشی و بهداشتی",price:180000,icon:"🧴"},
+{id:2,name:"شامپو مراقبتی",cat:"آرایشی و بهداشتی",price:145000,icon:"🧴"},
+{id:3,name:"شیشه شیر کودک",cat:"مادر و کودک",price:220000,icon:"🍼"},
+{id:4,name:"دماسنج دیجیتال",cat:"تجهیزات پزشکی",price:250000,icon:"🌡️"},
+{id:5,name:"فشارسنج دیجیتال",cat:"تجهیزات پزشکی",price:950000,icon:"🩺"},
+{id:6,name:"مکمل مجاز نمونه",cat:"مکمل‌های مجاز",price:320000,icon:"💊"},
+{id:7,name:"ماسک بهداشتی",cat:"سلامت",price:75000,icon:"😷"},
+{id:8,name:"ضدعفونی‌کننده دست",cat:"سلامت",price:95000,icon:"🧴"}
+];
+
+let cart=[];
+let activeCategory="همه";
+
+const money=n=>new Intl.NumberFormat("fa-IR").format(n)+" تومان";
+
+function renderProducts(){
+const q=document.getElementById("search").value.trim().toLowerCase();
+const list=products.filter(p=>
+(p.name.toLowerCase().includes(q)) &&
+(activeCategory==="همه"||p.cat===activeCategory)
+);
+document.getElementById("products").innerHTML=list.length?
+list.map(p=>`
+<div class="product">
+<div class="product-img">${p.icon}</div>
+<h3>${p.name}</h3>
+<div style="font-size:11px;color:#888">${p.cat}</div>
+<p class="price">${money(p.price)}</p>
+<button onclick="add(${p.id})">افزودن به سبد خرید</button>
+</div>`).join("")
+:'<p class="empty">محصولی پیدا نشد.</p>';
+}
+
+function filter(cat){
+activeCategory=cat;
+renderProducts();
+window.scrollTo({top:350,behavior:"smooth"});
+}
+
+function add(id){
+const p=products.find(x=>x.id===id);
+const old=cart.find(x=>x.id===id);
+if(old)old.qty++;
+else cart.push({...p,qty:1});
+renderCart();
+}
+
+function changeQty(id,n){
+const item=cart.find(x=>x.id===id);
+if(!item)return;
+item.qty+=n;
+if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+renderCart();
+}
+
+function renderCart(){
+document.getElementById("count").textContent=
+new Intl.NumberFormat("fa-IR").format(cart.reduce((s,x)=>s+x.qty,0));
+
+document.getElementById("cartItems").innerHTML=cart.length?
+cart.map(x=>`
+<div class="cart-item">
+<div>${x.name}<br><small>${money(x.price)}</small></div>
+<div>
+<button onclick="changeQty(${x.id},-1)">−</button>
+${x.qty}
+<button onclick="changeQty(${x.id},1)">+</button>
+</div>
+<button class="remove" onclick="changeQty(${x.id},-${x.qty})">حذف</button>
+</div>`).join("")
+:'<div class="empty">سبد خرید شما خالی است.</div>';
+
+document.getElementById("total").textContent=
+cart.length?"جمع کل: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0)):"";
+}
+
+function goCart(){
+document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+}
+
+function checkout(){
+if(!cart.length){alert("ابتدا محصولی به سبد خرید اضافه کنید.");return;}
+document.getElementById("checkout").style.display="block";
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function submitOrder(){
+const name=document.getElementById("customer").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const city=document.getElementById("city").value;
+const address=document.getElementById("address").value.trim();
+
+if(!name||!phone||!city||!address){
+alert("لطفاً تمام اطلاعات ضروری را تکمیل کنید.");
+return;
+}
+if(!/^09\d{9}$/.test(phone)){
+alert("شماره موبایل باید ۱۱ رقم و با 09 شروع شود.");
+return;
+}
+document.getElementById("message").innerHTML=
+'<p style="color:#087c58">اطلاعات تکمیل شد. برای ثبت واقعی سفارش باید سامانه سفارش‌گیری به سرور متصل شود.</p>';
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
